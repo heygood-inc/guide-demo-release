@@ -28,6 +28,7 @@ get('form').onsubmit=e=>{e.preventDefault();search()};
 get('dialog button').onclick=()=>{
   get('dialog').close();
   get('input').value='';
+  get('select').value='';
   search();
 };
 search();
