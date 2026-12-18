@@ -1,0 +1,22 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>定期便</title>
+<input aria-label="便名" id="name"><input type="hidden" id="initialStop" value="">
+<select id="stop" aria-label="乗り場"><option value="">すべて</option><option>正面</option><option>東口</option><option>北口</option></select>
+<button>探す</button><ul></ul>
+<script type="module">
+import {testTrip as include} from './visible.js';
+const timetable = [['A','青1','東口'],['B','青2','正面'],['C','緑1','正面'],['D','緑2','東口']];
+const term = document.getElementById('name');
+const place = document.getElementById('initialStop');
+const output = document.querySelector('ul');
+const list = () => {
+  const rows = timetable.filter(entry => include(entry, term.value, place.value));
+  output.replaceChildren();
+  rows.forEach(row => {
+    const el = document.createElement('li');
+    el.textContent = row.join(' ');
+    output.append(el);
+  });
+};
+document.querySelector('button').onclick = list;
+list();
+</script></html>
