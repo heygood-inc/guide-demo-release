@@ -9,7 +9,7 @@ const nameBox = document.getElementById('title');
 const building = document.querySelector('#code');
 const courses = [['A','初級英語','W'],['B','初級美術','E'],['C','上級英語','E'],['D','上級美術','W']];
 function draw() {
-  building.value = nameBox.value ? rooms[document.querySelector('#room').value] : '';
+  building.value = rooms[document.querySelector('#room').value];
   const found = courses.filter(row => qualifies(row, nameBox.value, building.value));
   const output = document.querySelector('ul');
   output.replaceChildren();
