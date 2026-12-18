@@ -1,0 +1,24 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>講座検索</title>
+<input id="title" aria-label="講座名">
+<select id="room" aria-label="教室"><option value="">全教室</option><option>本館</option><option>別館</option><option>新館</option></select>
+<input id="code" type="hidden"><button>検索</button><ul></ul>
+<script type="module">
+import {qualifies} from "./rule.js";
+const rooms = {'':'','本館':'E','別館':'W','新館':'N'};
+const nameBox = document.getElementById('title');
+const building = document.querySelector('#code');
+const courses = [['A','初級英語','W'],['B','初級美術','E'],['C','上級英語','E'],['D','上級美術','W']];
+function draw() {
+  building.value = nameBox.value ? rooms[document.querySelector('#room').value] : '';
+  const found = courses.filter(row => qualifies(row, nameBox.value, building.value));
+  const output = document.querySelector('ul');
+  output.replaceChildren();
+  for (const course of found) {
+    const li = document.createElement('li');
+    li.textContent = course[0];
+    output.append(li);
+  }
+}
+document.querySelector('button').onclick = draw;
+draw();
+</script></html>
