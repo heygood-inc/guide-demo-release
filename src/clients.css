@@ -1,0 +1,3 @@
+form {display:flex; width:440px}
+input {flex:1; min-width:0}
+form button {width:90px}
