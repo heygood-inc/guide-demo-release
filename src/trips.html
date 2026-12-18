@@ -6,7 +6,7 @@
 import {testTrip as include} from './visible.js';
 const timetable = [['A','青1','東口'],['B','青2','正面'],['C','緑1','正面'],['D','緑2','東口']];
 const term = document.getElementById('name');
-const place = document.getElementById('initialStop');
+const place = document.getElementById('stop');
 const output = document.querySelector('ul');
 const list = () => {
   const rows = timetable.filter(entry => include(entry, term.value, place.value));
