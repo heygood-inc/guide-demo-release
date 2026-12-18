@@ -1,0 +1,24 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>出荷一覧</title>
+<link rel="stylesheet" href="./theme.css">
+<form>
+<select aria-label="配送先"><option value="">全地域</option><option>北</option><option>南</option></select>
+<select aria-label="配送方法"><option value="">全方法</option><option>通常</option><option>速達</option></select>
+<button>検索</button>
+</form><ul></ul>
+<script type="module">
+import {includesOrder as keep} from './rules.js';
+const orders = [['A','北','通常'],['B','南','速達'],['C','北','速達'],['D','南','通常']];
+const [region, method] = document.querySelectorAll('select');
+function display() {
+  const rows = orders.filter(order => keep(order, region.value, method.value));
+  const list = document.querySelector('ul');
+  list.replaceChildren();
+  for (const order of rows) {
+    const li = document.createElement('li');
+    li.textContent = order.join(' ');
+    list.append(li);
+  }
+}
+document.querySelector('form').onsubmit = e => { e.preventDefault(); display(); };
+display();
+</script></html>
